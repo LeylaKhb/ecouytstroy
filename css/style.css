@@ -24,7 +24,7 @@ html, body{
 .banner{
     position: relative;
     min-height: 620px;          /* фиксированная высота баннера */
-    background: url(../images/carousel3.jpeg) no-repeat center center;
+    background: url(../images/carousel5.jpeg) no-repeat center center;
     background-size: cover;
     /*padding: 0;                 !* убираем пляску от padding *!*/
     overflow: hidden;
@@ -782,18 +782,18 @@ div#sacircle1,div#lightcircle {
 }
 .w3ls-skills-grids {
     float: left;
-    width: 25%;
+    width: 33%;
 }
 .w3ls-skills-info{
     margin: 2em 0 0 0;
     text-align: center;
-    float: left;
 }
 .w3ls-skills-info h4{
 	color:#FFFFFF;
 	font-size:1.2em;
 	font-weight:600;
 	margin:0;
+    text-align: center;
 }
 .w3ls-skills-info p{
     color: #ffffff;
@@ -1067,7 +1067,7 @@ i.fa.fa-map-marker,i.fa.fa-envelope-o,i.fa.fa-mobile{
 /*-- responsive --*/
 @media(max-width:1440px){
 	.banner {
-		background: url(../images/carousel3.jpeg) no-repeat center center;
+		background: url(../images/carousel5.jpeg) no-repeat center center;
 		background-size: cover;
 	}
 	#m_nav_menu {
@@ -1079,7 +1079,7 @@ i.fa.fa-map-marker,i.fa.fa-envelope-o,i.fa.fa-mobile{
 }
 @media(max-width:1366px){
 	.banner {
-		background: url(../images/carousel3.jpeg) no-repeat center center;
+		background: url(../images/carousel5.jpeg) no-repeat center center;
 		background-size: cover;
 	}
 	.nav-tabs {
@@ -1091,7 +1091,7 @@ i.fa.fa-map-marker,i.fa.fa-envelope-o,i.fa.fa-mobile{
 }
 @media(max-width:1280px){
 	.banner {
-        background: url(../images/carousel3.jpeg) no-repeat center center;
+        background: url(../images/carousel5.jpeg) no-repeat center center;
 		background-size: cover;
 	}
 	#m_nav_menu {
@@ -1106,7 +1106,7 @@ i.fa.fa-map-marker,i.fa.fa-envelope-o,i.fa.fa-mobile{
 }
 @media(max-width:1080px){
 	.banner {
-        background: url(../images/carousel3.jpeg) no-repeat center center;
+        background: url(../images/carousel5.jpeg) no-repeat center center;
 		background-size: cover;
 	}
 	.services-left {
