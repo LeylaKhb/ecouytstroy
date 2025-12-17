@@ -542,10 +542,13 @@ i.fa.fa-thumbs-up,i.fa{
     font-size: 3em;
 }
 .about-grid-info h4,.agileits-caption h4{
-    color: #ffffff;
+    color: #45624e;
     font-size: 1.1em;
     margin: 1em 0;
     font-weight: 600;
+}
+.agileits-caption h4 {
+    color: #FFFFFF;
 }
 .about-grid-info p,.agileits-caption p{
     color: #8c8c8c;
@@ -836,9 +839,9 @@ div#sacircle1,div#lightcircle {
 	color:#8c8c8c;
 	text-decoration:none;
 }
-i.fa.fa-map-marker,i.fa.fa-envelope-o,i.fa.fa-mobile{
-    margin-right: 1em;
-    font-size: 1.5em;
+.w3_address i.fa{
+    margin-right: 10px;
+    font-size: 1em;
     color: #333333;
 }
 .contact-form{
@@ -850,7 +853,7 @@ i.fa.fa-map-marker,i.fa.fa-envelope-o,i.fa.fa-mobile{
 .styled-input.agile-styled-input-top {
     margin-top: 0;
 }
-.contact input[type="text"],.contact textarea{
+.contact input[type="text"],.contact textarea, .contact input[type="tel"]{
     font-size: .9em;
     color: #8c8c8c;
     padding: 0.5em 1em;
@@ -1982,3 +1985,26 @@ i.fa.fa-map-marker,i.fa.fa-envelope-o,i.fa.fa-mobile{
     .txt-mobile { display: inline; }
 }
 
+/* fade-in on scroll */
+.fade {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+    will-change: opacity, transform;
+}
+
+.fade.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* если нужно отключать анимации людям с reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .fade { transition: none; transform: none; }
+}
+.footer-disclaimer{
+    margin-top: 6px;
+    font-size: 12px;
+    opacity: .8;
+    line-height: 1.35;
+}

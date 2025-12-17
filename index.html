@@ -4,63 +4,104 @@
     <title>ЭкоУютСтрой — ремонт под ключ и строительство коттеджей</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
     <!-- bootstrap-css -->
     <link href="css/bootstrap.css" rel="stylesheet" type="text/css" media="all"/>
     <!--// bootstrap-css -->
+
     <!-- css -->
     <link rel="stylesheet" href="css/style.css" type="text/css" media="all"/>
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <!--// css -->
+
     <link rel="stylesheet" href="css/owl.carousel.css" type="text/css" media="all">
     <link href="css/owl.theme.css" rel="stylesheet">
     <link type="text/css" rel="stylesheet" href="css/cm-overlay.css"/>
     <link href="css/imagehover.css" rel="stylesheet" media="all">
     <link rel="stylesheet" href="css/percircle.css">
+
     <!-- font-awesome icons -->
     <link href="css/font-awesome.css" rel="stylesheet">
     <!-- //font-awesome icons -->
+
     <!-- font -->
     <link href='//fonts.googleapis.com/css?family=Raleway:400,100,100italic,200,200italic,300,300italic,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic'
           rel='stylesheet' type='text/css'>
     <link href='//fonts.googleapis.com/css?family=Roboto+Condensed:400,700italic,700,400italic,300italic,300'
           rel='stylesheet' type='text/css'>
     <!-- //font -->
+
     <script src="js/jquery-1.11.1.min.js"></script>
     <script src="js/bootstrap.js"></script>
+    <script src="https://unpkg.com/imask"></script>
+
     <!-- menu -->
     <link rel="stylesheet" href="css/main.css">
     <script type="text/javascript" src="js/main.js"></script>
     <!-- //menu -->
+
     <script src="js/owl.carousel.js"></script>
     <script>
         $(document).ready(function () {
             $("#owl-demo").owlCarousel({
-                autoPlay: 3000, //Set AutoPlay to 3 seconds
+                autoPlay: 3000,
                 autoPlay: true,
                 items: 4,
                 itemsDesktop: [640, 5],
                 itemsDesktopSmall: [414, 4],
                 autoHeight: false
             });
-
         });
     </script>
+
     <script src="js/jarallax.js"></script>
     <script src="js/SmoothScroll.min.js"></script>
+
+    <!-- ✅ FADE / FADE-UP / FADE-LEFT ... (можешь потом вынести в style.css) -->
+    <style>
+        /* базовая анимация */
+        .fade {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity .7s ease, transform .7s ease;
+            will-change: opacity, transform;
+        }
+        .fade.is-visible { opacity: 1; transform: none; }
+
+        /* варианты направления/эффекта */
+        .fade-up { transform: translateY(18px); }
+        .fade-down { transform: translateY(-18px); }
+        .fade-left { transform: translateX(18px); }
+        .fade-right { transform: translateX(-18px); }
+        .fade-zoom { transform: scale(.96); }
+
+        /* мягче/быстрее, если нужно */
+        .fade.fast { transition-duration: .45s; }
+        .fade.slow { transition-duration: 1s; }
+
+        /* задержки (через data-delay в JS) */
+        .fade { transition-delay: var(--delay, 0ms); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade { transition: none !important; transform: none !important; opacity: 1 !important; }
+        }
+    </style>
 </head>
+
 <body>
+
 <!-- header -->
-<header class="site-header">
-    <div class=" header-inner">
+<header class="site-header fade fade-down" data-delay="0">
+    <div class="header-inner">
         <!-- logo -->
-        <div class="header-logo">
+        <div class="header-logo fade fade-down" data-delay="80">
             <a href="#home">
                 <img src="images/logo-eco.png" alt="ЭкоУютСтрой">
             </a>
         </div>
 
         <!-- navigation -->
-        <nav class="header-nav">
+        <nav class="header-nav fade fade-down" data-delay="140">
             <a href="#home" class="scroll">Главная</a>
             <a href="#about" class="scroll">О нас</a>
             <a href="#services" class="scroll">Услуги</a>
@@ -69,7 +110,7 @@
         </nav>
 
         <!-- action -->
-        <div class="header-action">
+        <div class="header-action fade fade-down" data-delay="200">
             <!-- desktop -->
             <button class="btn-request btn-desktop" data-toggle="modal" data-target="#requestModal">
                 Оставить заявку
@@ -82,7 +123,6 @@
                 <span></span>
             </button>
         </div>
-
     </div>
 </header>
 
@@ -107,79 +147,80 @@
         </ul>
     </div>
     <!-- menu -->
+
     <div class="container">
         <div class="w3l-banner-grids">
             <div class="slider">
                 <div class="callbacks_container">
                     <ul class="rslides" id="slider4">
                         <li>
-                            <div class="w3ls-text">
-                                <h3>Ремонт квартир, офисов и магазинов</h3>
-                                <p>Весь спектр услуг, свои бригады, работаем по договору. Гарантия 5 лет. Поэтапная
-                                    оплата — наличный и безналичный расчет.</p>
-                                <a href="#contact" class="scroll">Получить расчет</a>
+                            <div class="w3ls-text fade fade-up" data-delay="120">
+                                <h3 class="fade fade-up" data-delay="160">Ремонт квартир, офисов и магазинов</h3>
+                                <p class="fade fade-up" data-delay="220">
+                                    Весь спектр услуг, свои бригады, работаем по договору. Гарантия 5 лет. Поэтапная
+                                    оплата — наличный и безналичный расчет.
+                                </p>
+                                <a href="#contact" class="scroll fade fade-up" data-delay="280">Получить расчет</a>
                             </div>
                         </li>
                         <li>
-                            <div class="w3ls-text">
-                                <h3>Бесплатный выезд и смета в день обращения</h3>
-                                <p>Консультация, замер и составление сметы — бесплатно. Фото/видео отчёты на всех
-                                    этапах. Сроки и цена фиксируются договором.</p>
-                                <a href="#services" class="scroll">Услуги</a>
+                            <div class="w3ls-text fade fade-up" data-delay="120">
+                                <h3 class="fade fade-up" data-delay="160">Бесплатный выезд и смета в день обращения</h3>
+                                <p class="fade fade-up" data-delay="220">
+                                    Консультация, замер и составление сметы — бесплатно. Фото/видео отчёты на всех
+                                    этапах. Сроки и цена фиксируются договором.
+                                </p>
+                                <a href="#services" class="scroll fade fade-up" data-delay="280">Услуги</a>
                             </div>
                         </li>
                         <li>
-                            <div class="w3ls-text">
-                                <h3>Подарки при заказе ремонта под ключ </h3>
-                                <p>Индивидуальный прораб, вывоз строительного мусора, кондиционер и клининг после
-                                    ремонта — в ПОДАРОК!</p>
-                                <a href="#portfolio" class="scroll">Наши работы</a>
+                            <div class="w3ls-text fade fade-up" data-delay="120">
+                                <h3 class="fade fade-up" data-delay="160">Подарки при заказе ремонта под ключ</h3>
+                                <p class="fade fade-up" data-delay="220">
+                                    Индивидуальный прораб, вывоз строительного мусора, кондиционер и клининг после
+                                    ремонта — в ПОДАРОК!
+                                </p>
+                                <a href="#portfolio" class="scroll fade fade-up" data-delay="280">Наши работы</a>
                             </div>
                         </li>
                     </ul>
                 </div>
+
                 <script src="js/responsiveslides.min.js"></script>
                 <script>
-                    // You can also use "$(window).load(function() {"
                     $(function () {
-                        // Slideshow 4
                         $("#slider4").responsiveSlides({
                             auto: true,
                             pager: true,
                             nav: false,
                             speed: 500,
                             namespace: "callbacks",
-                            before: function () {
-                                $('.events').append("<li>before event fired.</li>");
-                            },
-                            after: function () {
-                                $('.events').append("<li>after event fired.</li>");
-                            }
+                            before: function () { $('.events').append("<li>before event fired.</li>"); },
+                            after: function () { $('.events').append("<li>after event fired.</li>"); }
                         });
-
                     });
                 </script>
-                <!--banner Slider starts Here-->
             </div>
-            <div class="agileinfo-social-grids">
+
+            <div class="agileinfo-social-grids fade fade-left" data-delay="220">
                 <ul>
                     <li><a href="https://vk.com/eco_uyt_stroy" target="_blank"><i class="fa fa-vk"></i></a></li>
-                    <li><a href="https://www.instagram.com/eco_uyt_stroy?igsh=ZnloaGlpdmNpaHgx" target="_blank"><i
-                            class="fa fa-instagram"></i></a></li>
-                    <li><a href="https://uslugi.yandex.ru/profile/IlnarAkhmetshin-2615972" target="_blank"><i
-                            class="fa fa-star"></i></a></li>
+                    <li><a href="https://www.instagram.com/eco_uyt_stroy?igsh=ZnloaGlpdmNpaHgx" target="_blank"><i class="fa fa-instagram"></i></a></li>
+                    <li><a href="https://uslugi.yandex.ru/profile/IlnarAkhmetshin-2615972" target="_blank"><i class="fa fa-star"></i></a></li>
                     <li><a href="https://wa.me/79172634431" target="_blank"><i class="fa fa-whatsapp"></i></a></li>
                 </ul>
             </div>
+
             <div class="clearfix"></div>
         </div>
     </div>
 </div>
 <!-- //banner -->
+
 <!-- services -->
-<div class="services" id="services">
+<div class="services fade fade-up" id="services" data-delay="0">
     <div class="container">
-        <div class="col-md-4 services-left">
+        <div class="col-md-4 services-left fade fade-right" data-delay="80">
             <div class="services-left-info">
                 <h2>Наши услуги</h2>
                 <p>
@@ -189,31 +230,33 @@
                 </p>
             </div>
         </div>
+
         <div class="col-md-8 services-right">
             <div class="services-right-grids">
                 <div class="agile-services-grid">
                     <div class="w3l-services-grids">
-                        <div class="service-grid-bg">
+                        <div class="service-grid-bg fade fade-up" data-delay="120">
                             <div class="service-grid-text">
                                 <i class="fa fa-asterisk" aria-hidden="true"></i>
                                 <h5>Ремонт квартир</h5>
                             </div>
                         </div>
-                        <div class="service-grid-bg">
+                        <div class="service-grid-bg fade fade-up" data-delay="180">
                             <div class="service-grid-text">
                                 <i class="fa fa-gavel" aria-hidden="true"></i>
                                 <h5>Ремонт офисов</h5>
                             </div>
                         </div>
-                        <div class="service-grid-bg">
+                        <div class="service-grid-bg fade fade-up" data-delay="240">
                             <div class="service-grid-text">
                                 <i class="fa fa-recycle" aria-hidden="true"></i>
                                 <h5>Ремонт магазинов</h5>
                             </div>
                         </div>
                     </div>
+
                     <div class="w3l-services-grids w3l-services-grids1">
-                        <div class="service-grid-bg">
+                        <div class="service-grid-bg fade fade-up" data-delay="120">
                             <div class="service-grid-text">
                                 <i class="fa fa-magnet" aria-hidden="true"></i>
                                 <h5>
@@ -222,13 +265,13 @@
                                 </h5>
                             </div>
                         </div>
-                        <div class="service-grid-bg">
+                        <div class="service-grid-bg fade fade-up" data-delay="180">
                             <div class="service-grid-text">
                                 <i class="fa fa-map" aria-hidden="true"></i>
                                 <h5>Электрика и щиты</h5>
                             </div>
                         </div>
-                        <div class="service-grid-bg">
+                        <div class="service-grid-bg fade fade-up" data-delay="240">
                             <div class="service-grid-text">
                                 <i class="fa fa-money" aria-hidden="true"></i>
                                 <h5>
@@ -238,37 +281,43 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="w3l-services-grids w3l-services-grids2">
-                        <div class="service-grid-bg">
+                        <div class="service-grid-bg fade fade-up" data-delay="120">
                             <div class="service-grid-text">
                                 <i class="fa fa-object-ungroup" aria-hidden="true"></i>
                                 <h5>Отделка фасадов</h5>
                             </div>
                         </div>
-                        <div class="service-grid-bg">
+                        <div class="service-grid-bg fade fade-up" data-delay="180">
                             <div class="service-grid-text">
                                 <i class="fa fa-life-ring" aria-hidden="true"></i>
                                 <h5>Дизайн-помощь</h5>
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
+
         <div class="clearfix"></div>
     </div>
 </div>
 <!-- //services -->
+
 <!-- about -->
-<div class="about" id="about">
+<div class="about fade fade-up" id="about">
     <div class="container">
-        <div class="wthree-about-info">
+        <div class="wthree-about-info fade fade-up" data-delay="80">
             <h3>О нас</h3>
             <p>Ремонт и строительство под ключ. Свои бригады. Гарантия 5 лет.</p>
         </div>
+
         <div class="agileits-about-grids">
             <div class="agileits-about-top-grids">
-                <div class="col-md-3 about-grid">
+
+                <div class="col-md-3 about-grid fade fade-up" data-delay="120">
                     <div class="about-grid-info">
                         <i class="fa fa-file-text-o" aria-hidden="true"></i>
                         <h4>Работа по договору</h4>
@@ -279,7 +328,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 about-grid">
+
+                <div class="col-md-3 about-grid fade fade-up" data-delay="180">
                     <div class="about-grid-info">
                         <i class="fa fa-shield" aria-hidden="true"></i>
                         <h4>Гарантия 5 лет</h4>
@@ -290,7 +340,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 about-grid">
+
+                <div class="col-md-3 about-grid fade fade-up" data-delay="240">
                     <div class="about-grid-info">
                         <i class="fa fa-rub" aria-hidden="true"></i>
                         <h4>Фиксированная цена</h4>
@@ -301,7 +352,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 about-grid">
+
+                <div class="col-md-3 about-grid fade fade-up" data-delay="300">
                     <div class="about-grid-info">
                         <i class="fa fa-clock-o" aria-hidden="true"></i>
                         <h4>Соблюдаем сроки</h4>
@@ -312,10 +364,13 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="clearfix"></div>
             </div>
+
             <div class="agileits-about-top-grids">
-                <div class="col-md-3 about-grid">
+
+                <div class="col-md-3 about-grid fade fade-up" data-delay="120">
                     <div class="about-grid-info">
                         <i class="fa fa-user" aria-hidden="true"></i>
                         <h4>Персональный прораб</h4>
@@ -326,7 +381,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 about-grid">
+
+                <div class="col-md-3 about-grid fade fade-up" data-delay="180">
                     <div class="about-grid-info">
                         <i class="fa fa-trash" aria-hidden="true"></i>
                         <h4>Чистота на объекте</h4>
@@ -337,7 +393,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 about-grid">
+
+                <div class="col-md-3 about-grid fade fade-up" data-delay="240">
                     <div class="about-grid-info">
                         <i class="fa fa-camera" aria-hidden="true"></i>
                         <h4>Фото/видео отчёты</h4>
@@ -348,7 +405,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 about-grid">
+
+                <div class="col-md-3 about-grid fade fade-up" data-delay="300">
                     <div class="about-grid-info">
                         <i class="fa fa-users" aria-hidden="true"></i>
                         <h4>Опытные мастера</h4>
@@ -359,20 +417,23 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="clearfix"></div>
             </div>
         </div>
     </div>
 </div>
 <!-- //about -->
+
 <!-- portfolio -->
-<div class="portfolio" id="portfolio">
-    <div class="wthree-about-info">
+<div class="portfolio fade fade-up" id="portfolio">
+    <div class="wthree-about-info fade fade-up" data-delay="80">
         <h3>Наши работы</h3>
         <p>Посмотрите, как выглядят готовые ремонты</p>
     </div>
+
     <div class="bs-example bs-example-tabs" role="tabpanel" data-example-id="togglable-tabs">
-        <ul id="myTab" class="nav nav-tabs" role="tablist">
+        <ul id="myTab" class="nav nav-tabs fade fade-up" role="tablist" data-delay="140">
             <li role="presentation" class="active">
                 <a href="#apartments" role="tab" id="apartments-tab" data-toggle="tab" aria-controls="apartments">Квартиры</a>
             </li>
@@ -383,379 +444,137 @@
                 <a href="#cottages" role="tab" id="cottages-tab" data-toggle="tab" aria-controls="cottages">Коттеджи</a>
             </li>
         </ul>
+
         <div id="myTabContent" class="tab-content">
+
             <div role="tabpanel" class="tab-pane  fade in active" id="apartments" aria-labelledby="learning-tab">
                 <div class="w3_tab_img">
-                    <div class="col-md-3 w3_tab_img_left">
+
+                    <!-- ✅ картинки тоже с fade -->
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="80">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project1.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project1.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Крыловка парк</h3>
-                                        <p>62 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project1.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Крыловка парк</h3><p>62 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
-                    <div class="col-md-3 w3_tab_img_left">
+
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="140">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>56 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Барселона</h3><p>56 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
-                    <div class="col-md-3 w3_tab_img_left">
+
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="200">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Лето</h3>
-                                        <p>32 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Лето</h3><p>32 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
-                    <div class="col-md-3 w3_tab_img_left">
+
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="260">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project4.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project4.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Яратам</h3>
-                                        <p>36 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project4.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Яратам</h3><p>36 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
-                    <div class="col-md-3 w3_tab_img_left">
+
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="80">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project5.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project5.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Savin House</h3>
-                                        <p>102 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project5.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Savin House</h3><p>102 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
-                    <div class="col-md-3 w3_tab_img_left">
+
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="140">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project6.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project6.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Арт сити</h3>
-                                        <p>54 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project6.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Арт сити</h3><p>54 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
-                    <div class="col-md-3 w3_tab_img_left">
+
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="200">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project7.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project7.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Открытие</h3>
-                                        <p>78 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project7.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Открытие</h3><p>78 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
-                    <div class="col-md-3 w3_tab_img_left">
+
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="260">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project8.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project8.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Южный паркe</h3>
-                                        <p>69 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project8.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Южный паркe</h3><p>69 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
+
                     <div class="clearfix"></div>
                 </div>
             </div>
+
+            <!-- остальные табы оставил твоими (можешь по аналогии добавить fade-zoom) -->
             <div role="tabpanel" class="tab-pane fade" id="offices" aria-labelledby="playing-tab">
                 <div class="w3_tab_img">
-                    <div class="col-md-3 w3_tab_img_left">
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="80">
                         <div class="demo">
                             <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
+                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive">
+                                    <figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption>
                                 </figure>
                             </a>
                         </div>
                     </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project2.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="140"><div class="demo"><a class="cm-overlay" href="images/projects/project2.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="200"><div class="demo"><a class="cm-overlay" href="images/projects/project2.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="260"><div class="demo"><a class="cm-overlay" href="images/projects/project2.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="80"><div class="demo"><a class="cm-overlay" href="images/projects/project2.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="140"><div class="demo"><a class="cm-overlay" href="images/projects/project2.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="200"><div class="demo"><a class="cm-overlay" href="images/projects/project2.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="260"><div class="demo"><a class="cm-overlay" href="images/projects/project2.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project2.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
                     <div class="clearfix"></div>
                 </div>
             </div>
+
             <div role="tabpanel" class="tab-pane fade" id="cottages" aria-labelledby="painting-tab">
                 <div class="w3_tab_img">
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="80"><div class="demo"><a class="cm-overlay" href="images/projects/project3.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="140"><div class="demo"><a class="cm-overlay" href="images/projects/project3.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="200"><div class="demo"><a class="cm-overlay" href="images/projects/project3.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="260"><div class="demo"><a class="cm-overlay" href="images/projects/project3.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="80"><div class="demo"><a class="cm-overlay" href="images/projects/project3.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="140"><div class="demo"><a class="cm-overlay" href="images/projects/project3.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="200"><div class="demo"><a class="cm-overlay" href="images/projects/project3.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
+                    <div class="col-md-3 w3_tab_img_left fade fade-zoom" data-delay="260"><div class="demo"><a class="cm-overlay" href="images/projects/project3.jpeg"><figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg" alt=" " class="img-responsive"><figcaption><h3>ЖК Барселона</h3><p>90 кв.м.</p></figcaption></figure></a></div></div>
                     <div class="clearfix"></div>
                 </div>
             </div>
-            <div role="tabpanel" class="tab-pane fade" id="school" aria-labelledby="school-tab">
-                <div class="w3_tab_img">
-                    <div class="col-md-3 w3_tab_img_left">
-                        <div class="demo">
-                            <a class="cm-overlay" href="images/projects/project3.jpeg">
-                                <figure class="imghvr-shutter-in-out-diag-2"><img src="images/projects/project3.jpeg"
-                                                                                  alt=" "
-                                                                                  class="img-responsive">
-                                    <figcaption>
-                                        <h3>ЖК Барселона</h3>
-                                        <p>90 кв.м.</p>
-                                    </figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-            </div>
+
         </div>
     </div>
+
     <script src="js/jquery.tools.min.js"></script>
     <script src="js/jquery.mobile.custom.min.js"></script>
     <script src="js/jquery.cm-overlay.js"></script>
@@ -764,21 +583,22 @@
             $('.cm-overlay').cmOverlay();
         });
     </script>
-
 </div>
 <!-- //portfolio -->
+
 <!-- team -->
-<div class="team" id="team">
+<div class="team fade fade-up" id="team">
     <div class="container">
-        <div class="wthree-about-info">
+        <div class="wthree-about-info fade fade-up" data-delay="80">
             <h3>Отзывы</h3>
             <p>Реальные впечатления людей, которые доверили нам свой ремонт</p>
         </div>
-        <div class="team-grids">
+
+        <div class="team-grids fade fade-up" data-delay="140">
             <div id="owl-demo" class="owl-carousel owl-theme">
 
                 <div class="item">
-                    <div class="review-card">
+                    <div class="review-card fade fade-up" data-delay="60">
                         <div class="review-text">
                             Чистота во время работ — это реально! Не ожидали, что ремонт в жилой квартире будет таким
                             аккуратным.
@@ -792,7 +612,7 @@
                 </div>
 
                 <div class="item">
-                    <div class="review-card">
+                    <div class="review-card fade fade-up" data-delay="80">
                         <div class="review-text">
                             Цена = качество. Дали подробную смету, без скрытых платежей.
                             Косметический ремонт ванной и кухни выполнен быстро, материалы использовали хорошие.
@@ -806,7 +626,7 @@
                 </div>
 
                 <div class="item">
-                    <div class="review-card">
+                    <div class="review-card fade fade-up" data-delay="100">
                         <div class="review-text">
                             Идеальный ремонт для перфекциониста.
                             Чистовая отделка выполнена безупречно — все стыки, углы, покраска идеальны.
@@ -820,7 +640,7 @@
                 </div>
 
                 <div class="item">
-                    <div class="review-card">
+                    <div class="review-card fade fade-up" data-delay="120">
                         <div class="review-text">
                             Рекомендую как надёжного подрядчика!
                             Делали капитальный ремонт с перепланировкой в хрущёвке.
@@ -835,7 +655,7 @@
                 </div>
 
                 <div class="item">
-                    <div class="review-card">
+                    <div class="review-card fade fade-up" data-delay="140">
                         <div class="review-text">
                             После кошмара с «шабашниками» боялась начинать ремонт.
                             Но здесь всё иначе: договор, поэтапная оплата, мастера с опытом.
@@ -850,7 +670,7 @@
                 </div>
 
                 <div class="item">
-                    <div class="review-card">
+                    <div class="review-card fade fade-up" data-delay="160">
                         <div class="review-text">
                             Делали косметический ремонт, но подход — как к капитальному.
                             Бесплатный замер в день обращения, смета прозрачная.
@@ -865,7 +685,7 @@
                 </div>
 
                 <div class="item">
-                    <div class="review-card">
+                    <div class="review-card fade fade-up" data-delay="180">
                         <div class="review-text">
                             Переезжали в старый фонд — нужен был комплексный ремонт.
                             Команда справилась на ура: стяжка пола, штукатурка, покраска.
@@ -880,7 +700,7 @@
                 </div>
 
                 <div class="item">
-                    <div class="review-card">
+                    <div class="review-card fade fade-up" data-delay="200">
                         <div class="review-text">
                             Ремонт мечты за разумные деньги!
                             Помогли с дизайном, подобрали плитку и обои.
@@ -894,9 +714,11 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
-        <div class="reviews-more">
+
+        <div class="reviews-more fade fade-up" data-delay="200">
             <a href="https://uslugi.yandex.ru/profile/IlnarAkhmetshin-2615972"
                target="_blank"
                class="reviews-more-btn">
@@ -906,71 +728,60 @@
     </div>
 </div>
 <!-- //team -->
+
 <!-- skills -->
 <div class="jarallax skills" id="skills">
     <div class="container">
-        <div class="wthree-about-info skills-about-info">
+        <div class="wthree-about-info skills-about-info" data-delay="80">
             <h3>Наши показатели</h3>
             <p></p>
         </div>
+
         <div class="products-w3ls-row">
             <div class="dark-area">
-                <!-- some colors -->
-                <div class="w3ls-skills-grids">
+
+                <div class="w3ls-skills-grids" data-delay="120">
                     <div id="lightcircle" class="c100 p60 dark">
                         <span>300+</span>
-                        <div class="slice">
-                            <div class="bar"></div>
-                            <div class="fill"></div>
-                        </div>
+                        <div class="slice"><div class="bar"></div><div class="fill"></div></div>
                     </div>
-                    <div class="w3ls-skills-info">
-                        <h4>проектов</h4>
-                    </div>
+                    <div class="w3ls-skills-info"><h4>проектов</h4></div>
                 </div>
-                <div class="w3ls-skills-grids">
+
+                <div class="w3ls-skills-grids" data-delay="180">
                     <div id="dgreencircle" class="c100 p60 dark blue">
                         <span>10+</span>
-                        <div class="slice">
-                            <div class="bar"></div>
-                            <div class="fill"></div>
-                        </div>
+                        <div class="slice"><div class="bar"></div><div class="fill"></div></div>
                     </div>
-                    <div class="w3ls-skills-info">
-                        <h4>лет опыта</h4>
-                    </div>
+                    <div class="w3ls-skills-info"><h4>лет опыта</h4></div>
                 </div>
-                <div class="w3ls-skills-grids">
+
+                <div class="w3ls-skills-grids" data-delay="240">
                     <div id="sacircle" class="c100 p60 dark pink">
                         <span>300+</span>
-                        <div class="slice">
-                            <div class="bar"></div>
-                            <div class="fill"></div>
-                        </div>
+                        <div class="slice"><div class="bar"></div><div class="fill"></div></div>
                     </div>
-                    <div class="w3ls-skills-info">
-                        <h4>человек в команде</h4>
-                    </div>
+                    <div class="w3ls-skills-info"><h4>человек в команде</h4></div>
                 </div>
+
                 <div class="clearfix"></div>
-                <!-- /some colors -->
-            </div><!-- /.dark-area -->
+            </div>
+
             <script type="text/javascript" src="js/percircle.js"></script>
         </div>
     </div>
 </div>
-<div class="partners">
+
+<div class="partners fade fade-up">
     <div class="container">
-        <div class="wthree-about-info">
+        <div class="wthree-about-info fade fade-up" data-delay="80">
             <h3>Наши партнёры</h3>
             <p>Работаем с проверенными поставщиками и брендами</p>
         </div>
     </div>
 
-    <div class="partners-marquee">
+    <div class="partners-marquee fade fade-up" data-delay="140">
         <div class="partners-track">
-
-            <!-- набор 1 -->
             <div class="partner"><img src="images/partners/p1.jpg"></div>
             <div class="partner"><img src="images/partners/p2.png"></div>
             <div class="partner"><img src="images/partners/p3.jpeg"></div>
@@ -987,7 +798,6 @@
             <div class="partner"><img src="images/partners/p14.webp"></div>
             <div class="partner"><img src="images/partners/p15.jpeg"></div>
 
-            <!-- набор 2 (копия) -->
             <div class="partner"><img src="images/partners/p1.jpg"></div>
             <div class="partner"><img src="images/partners/p2.png"></div>
             <div class="partner"><img src="images/partners/p3.jpeg"></div>
@@ -1003,43 +813,41 @@
             <div class="partner"><img src="images/partners/p13.jpeg"></div>
             <div class="partner"><img src="images/partners/p14.webp"></div>
             <div class="partner"><img src="images/partners/p15.jpeg"></div>
-
         </div>
     </div>
-
 </div>
 
 <script type="text/javascript">
-    /* init Jarallax */
     $('.jarallax').jarallax({
         speed: 0.5,
         imgWidth: 1366,
         imgHeight: 768
     })
 </script>
-<!-- //kills -->
+<!-- //skills -->
+
 <!-- contact -->
-<div class="contact" id="contact">
+<div class="contact fade fade-up" id="contact">
     <div class="container">
-        <div class="wthree-about-info">
+        <div class="wthree-about-info fade fade-up" data-delay="80">
             <h3>Контакты</h3>
             <p>Оставьте заявку или свяжитесь с нами сами</p>
         </div>
+
         <div class="agile-contact-grids">
-            <div class="col-md-6 agile-contact-left">
+            <div class="col-md-6 agile-contact-left fade fade-right" data-delay="120">
                 <div class="address-grid">
                     <h4>Наши контакты</h4>
                     <ul class="w3_address">
                         <li><i class="fa fa-map-marker" aria-hidden="true"></i>Выезд на замер и смета —
                             <span>БЕСПЛАТНО</span></li>
-                        <li><i class="fa fa-envelope-o" aria-hidden="true"></i><a href="mailto:ecouytstroy@mail.ru">ecouytstroy@mail.ru</a>
-                        </li>
+                        <li><i class="fa fa-envelope-o" aria-hidden="true"></i><a href="mailto:ecouytstroy@mail.ru">ecouytstroy@mail.ru</a></li>
                         <li><i class="fa fa-mobile" aria-hidden="true"></i><a href="https://wa.me/79172634431">+7 (917)
-                            263-44-31</a> (WhatsApp)
-                        </li>
+                            263-44-31</a> (WhatsApp)</li>
                     </ul>
                 </div>
-                <div class="contact-form">
+
+                <div class="contact-form fade fade-up" data-delay="200">
                     <h4>Контактная форма</h4>
                     <form id="contactForm">
                         <div class="styled-input agile-styled-input-top">
@@ -1048,7 +856,15 @@
                             <span></span>
                         </div>
                         <div class="styled-input">
-                            <input type="text" name="phone" required="true">
+                            <input
+                                    type="tel"
+                                    name="phone"
+                                    required="true"
+                                    inputmode="tel"
+                                    autocomplete="tel"
+                                    placeholder="+7 ___ ___-__-__"
+                                    class="js-phone"
+                            />
                             <label>Телефон</label>
                             <span></span>
                         </div>
@@ -1057,28 +873,30 @@
                     </form>
                 </div>
             </div>
-            <div class="col-md-6 agile-contact-right">
+
+            <div class="col-md-6 agile-contact-right fade fade-left" data-delay="160">
                 <div class="agileits-map">
                     <h4>Наше местоположение</h4>
                 </div>
-                <div class="map-grid">
-
+                <div class="map-grid fade fade-zoom" data-delay="220">
                     <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Abea514c419d99089eeea7e3e34bdd0f35d9e09e0e8c7ff02a5ebad87c80196f3&amp;source=constructor"
                             width="500" height="400" frameborder="0"></iframe>
                 </div>
             </div>
+
             <div class="clearfix"></div>
         </div>
     </div>
 </div>
 <!-- //contact -->
+
 <!-- footer -->
-<div class="footer">
+<div class="footer fade fade-up">
     <div class="footer-top">
         <div class="container">
             <div class="footer-grids">
 
-                <div class="col-md-3 footer-grid">
+                <div class="col-md-3 footer-grid fade fade-up" data-delay="80">
                     <div class="footer-logo">
                         <h3><a href="index.html"><img src="images/logo-eco.png" style="width: 50%;"/></a></h3>
                         <p class="footer-legal">
@@ -1089,7 +907,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-3 footer-grid">
+                <div class="col-md-3 footer-grid fade fade-up" data-delay="140">
                     <h3>Навигация</h3>
                     <ul>
                         <li><a href="#home" class="scroll">Главная</a></li>
@@ -1100,30 +918,21 @@
                     </ul>
                 </div>
 
-                <div class="col-md-3 footer-list">
+                <div class="col-md-3 footer-list fade fade-up" data-delay="200">
                     <h3>Контакты</h3>
                     <ul>
-                        <li><i class="fa fa-phone" aria-hidden="true"></i> <a href="https://wa.me/79172634431"
-                                                                              target="_blank">+7 (917) 263-44-31</a>
-                        </li>
-                        <li><i class="fa fa-envelope" aria-hidden="true"></i> <a href="mailto:ecouytstroy@mail.ru">ecouytstroy@mail.ru</a>
-                        </li>
-                        <li><i class="fa fa-star" aria-hidden="true"></i> <a
-                                href="https://uslugi.yandex.ru/profile/IlnarAkhmetshin-2615972" target="_blank">Отзывы
-                            на Яндекс Услугах</a></li>
-                        <li><i class="fa fa-vk" aria-hidden="true"></i> <a href="https://vk.com/eco_uyt_stroy"
-                                                                           target="_blank">VK сообщество</a></li>
-                        <li><i class="fa fa-instagram" aria-hidden="true"></i> <a
-                                href="https://www.instagram.com/eco_uyt_stroy?igsh=ZnloaGlpdmNpaHgx" target="_blank">Instagram</a>
-                        </li>
+                        <li><i class="fa fa-phone" aria-hidden="true"></i> <a href="https://wa.me/79172634431" target="_blank">+7 (917) 263-44-31</a></li>
+                        <li><i class="fa fa-envelope" aria-hidden="true"></i> <a href="mailto:ecouytstroy@mail.ru">ecouytstroy@mail.ru</a></li>
+                        <li><i class="fa fa-star" aria-hidden="true"></i> <a href="https://uslugi.yandex.ru/profile/IlnarAkhmetshin-2615972" target="_blank">Отзывы на Яндекс Услугах</a></li>
+                        <li><i class="fa fa-vk" aria-hidden="true"></i> <a href="https://vk.com/eco_uyt_stroy" target="_blank">VK сообщество</a></li>
+                        <li><i class="fa fa-instagram" aria-hidden="true"></i> <a href="https://www.instagram.com/eco_uyt_stroy?igsh=ZnloaGlpdmNpaHgx" target="_blank">Instagram</a></li>
                     </ul>
                 </div>
 
-                <div class="col-md-3 footer-grid">
+                <div class="col-md-3 footer-grid fade fade-up" data-delay="260">
                     <h3>Быстрая связь</h3>
                     <p>Напишите в WhatsApp — ответим на вопросы и сделаем предварительный расчёт.</p>
-                    <a href="https://wa.me/79172634431" target="_blank" class="btn btn-default"
-                       style="margin-top:10px;">
+                    <a href="https://wa.me/79172634431" target="_blank" class="btn btn-default" style="margin-top:10px;">
                         Написать в WhatsApp
                     </a>
                 </div>
@@ -1133,12 +942,17 @@
         </div>
     </div>
 
-    <div class="footer-bottom">
+    <div class="footer-bottom fade fade-up" data-delay="120">
         <div class="container">
             <p>© 2025 ЭкоУютСтрой. Все права защищены.</p>
+            <p class="footer-disclaimer">
+                Instagram и WhatsApp — продукты компании Meta, которая признана экстремистской организацией в России.
+            </p>
         </div>
     </div>
 </div>
+
+<!-- drawer -->
 <div id="mobileDrawer" class="mobile-drawer">
     <div class="drawer-header">
         <div class="drawer-title">Меню</div>
@@ -1154,13 +968,14 @@
     </nav>
 
     <div class="drawer-actions">
-        <button class="drawer-cta" data-toggle="modal" data-target="#requestModal">Оставить заявку</button>
+        <button class="drawer-cta drawer-link" data-toggle="modal" data-target="#requestModal">Оставить заявку</button>
         <a class="drawer-whatsapp" href="https://wa.me/79172634431" target="_blank">Написать в WhatsApp</a>
     </div>
 </div>
 
 <div id="drawerOverlay" class="drawer-overlay"></div>
 
+<!-- modal -->
 <div class="modal fade" id="requestModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content request-modal">
@@ -1169,8 +984,7 @@
                     <h4 class="modal-title request-modal__title">Оставить заявку</h4>
                     <p class="request-modal__subtitle">Ответим быстро и сделаем предварительный расчёт</p>
                 </div>
-                <button type="button" class="close request-modal__close" data-dismiss="modal" aria-label="Close">×
-                </button>
+                <button type="button" class="close request-modal__close" data-dismiss="modal" aria-label="Close">×</button>
             </div>
 
             <div class="modal-body request-modal__body">
@@ -1185,8 +999,7 @@
                         </ul>
 
                         <div class="request-modal__contact">
-                            <div class="request-modal__phone">WhatsApp: <a href="https://wa.me/79172634431"
-                                                                           target="_blank">+7 (917) 263-44-31</a></div>
+                            <div class="request-modal__phone">WhatsApp: <a href="https://wa.me/79172634431" target="_blank">+7 (917) 263-44-31</a></div>
                             <div class="request-modal__name">Ильнар</div>
                         </div>
                     </div>
@@ -1195,13 +1008,20 @@
                         <form id="requestModalForm">
                             <div class="form-group">
                                 <label>Имя</label>
-                                <input type="text" class="form-control" name="name" placeholder="Как к вам обращаться"
-                                       required>
+                                <input type="text" class="form-control" name="name" placeholder="Как к вам обращаться" required>
                             </div>
 
                             <div class="form-group">
                                 <label>Телефон</label>
-                                <input type="tel" class="form-control" name="phone" placeholder="+7 ..." required>
+                                <input
+                                        type="tel"
+                                        class="form-control js-phone"
+                                        name="phone"
+                                        placeholder="+7 ___ ___-__-__"
+                                        required
+                                        inputmode="tel"
+                                        autocomplete="tel"
+                                />
                             </div>
 
                             <div class="form-group">
@@ -1219,23 +1039,22 @@
                                 <textarea class="form-control" name="comment" rows="4" placeholder="Площадь, состояние, что нужно сделать"></textarea>
                             </div>
 
-                            <button type="submit" class="request-modal__btn">
-                                Отправить заявку
-                            </button>
+                            <button type="submit" class="request-modal__btn">Отправить заявку</button>
 
                             <div class="request-modal__policy">
                                 Нажимая «Отправить», вы соглашаетесь на обработку персональных данных.
                             </div>
                         </form>
                     </div>
+
                 </div>
             </div>
         </div>
     </div>
 </div>
+<!-- //modal -->
 
-
-<!-- //footer -->
+<!-- smooth scroll -->
 <script type="text/javascript">
     jQuery(document).ready(function ($) {
         $(".scroll").click(function (event) {
@@ -1244,6 +1063,8 @@
         });
     });
 </script>
+
+<!-- drawer logic -->
 <script>
     (function () {
         var burger = document.getElementById('headerBurger');
@@ -1276,6 +1097,8 @@
         });
     })();
 </script>
+
+<!-- lead api -->
 <script>
     const LEAD_API_URL = "https://d5dc5rr1b1mv01ru4blq.3zvepvee.apigw.yandexcloud.net/lead";
 
@@ -1325,9 +1148,15 @@
 
         const fd = new FormData(form);
         const payload = {
-            kind, // "contact" | "modal"
+            kind,
             name: (fd.get("name") || "").toString().trim(),
-            phone: (fd.get("phone") || "").toString().trim(),
+            phone: (() => {
+                const el = form.querySelector('input[name="phone"]');
+                // если маска есть — берём +7XXXXXXXXXX
+                if (el && el.normalizeToE164) return el.normalizeToE164();
+                // fallback
+                return (fd.get("phone") || "").toString().trim();
+            })(),
             city: (fd.get("city") || "").toString().trim(),
             email: (fd.get("email") || "").toString().trim(),
             objectType: (fd.get("objectType") || "").toString().trim(),
@@ -1335,7 +1164,6 @@
             page: location.href
         };
 
-        // минимальная проверка
         if (!payload.name || !payload.phone) {
             showFormMessage(form, false, "Пожалуйста, заполните имя и телефон.");
             return;
@@ -1349,7 +1177,6 @@
             showFormMessage(form, true, "Заявка отправлена! Мы свяжемся с вами.");
             form.reset();
 
-            // если это модалка — можно закрыть
             if (kind === "modal" && window.jQuery) {
                 jQuery("#requestModal").modal("hide");
             }
@@ -1369,6 +1196,75 @@
         if (modalForm) modalForm.addEventListener("submit", (e) => handleFormSubmit(e, "modal"));
     });
 </script>
+
+<!-- ✅ IntersectionObserver: включает .is-visible + поддержка data-delay -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var items = document.querySelectorAll(".fade");
+
+        // применяем задержку из data-delay
+        for (var i = 0; i < items.length; i++) {
+            var d = items[i].getAttribute("data-delay");
+            if (d) items[i].style.setProperty("--delay", d + "ms");
+        }
+
+        if (!("IntersectionObserver" in window)) {
+            for (var j = 0; j < items.length; j++) items[j].classList.add("is-visible");
+            return;
+        }
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        for (var k = 0; k < items.length; k++) io.observe(items[k]);
+    });
+</script>
+<script>
+    (function () {
+        function initPhoneMask(input) {
+            const mask = IMask(input, {
+                mask: '+{7} 000 000-00-00',
+                lazy: false,
+                placeholderChar: '_',
+                overwrite: true,
+                autofix: true
+            });
+
+            // ✅ всегда сбрасываем ошибку, как только пользователь печатает
+            // ✅ всегда сбрасываем ошибку при вводе
+            input.addEventListener('input', () => input.setCustomValidity(''));
+
+            input.addEventListener('blur', () => {
+                input.setCustomValidity(mask.masked.isComplete ? '' : 'Введите телефон в формате +7 ___ ___-__-__');
+            });
+
+            input.addEventListener('invalid', () => {
+                input.setCustomValidity(mask.masked.isComplete ? '' : 'Введите телефон в формате +7 ___ ___-__-__');
+            });
+
+            input.getPhoneE164 = () => {
+                if (!mask.masked.isComplete) return '';
+                const d = mask.unmaskedValue.replace(/\D/g, '');
+                const last10 = d.slice(-10);          // берём последние 10 цифр (без ведущих)
+                return '+7' + last10;                 // +79047625821
+            };
+
+
+            input._imask = mask;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.js-phone').forEach(initPhoneMask);
+        });
+    })();
+</script>
+
 
 
 </body>
